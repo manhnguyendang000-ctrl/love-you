@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vũ Trụ Yêu Thương - Thiên Hà Trái Tim 3D</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500;1,700&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #04010a;
+            font-family: 'Quicksand', sans-serif;
+            color: #fff;
+        }
+
+        #galaxyCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            display: block;
+            z-index: 1;
+            cursor: grab;
+        }
+
+        #galaxyCanvas:active {
+            cursor: grabbing;
+        }
+
+        /* Dynamic Cosmic Nebula Overlay */
+        .nebula-overlay {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            transition: background 1.5s ease;
+            background:
+                radial-gradient(circle at 18% 22%, rgba(192, 132, 252, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 82% 78%, rgba(255, 77, 141, 0.16) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.06) 0%, transparent 65%);
+        }
+
+        .font-romantic {
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .font-playfair {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-serif-elegant {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Kinetic Message Stage */
+        .message-stage {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 7.5vh 1.25rem 14vh 1.25rem;
+        }
+
+        .love-card {
+            max-width: 820px;
+            width: 100%;
+            text-align: center;
+            transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Luminous Text Animations */
+        @keyframes animStardustIn {
+            0% {
+                opacity: 0;
+                transform: translateY(28px) scale(0.94);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        @keyframes animNeonZoom {
+            0% {
+                opacity: 0;
+                transform: scale(1.18);
+                letter-spacing: 0.1em;
+                filter: blur(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+                letter-spacing: 0.02em;
+                filter: blur(0);
+            }
+        }
+
+        @keyframes animHeartBloom {
+            0% {
+                opacity: 0;
+                transform: scale(0.75);
+                filter: blur(6px);
+            }
+            65% {
+                opacity: 1;
+                transform: scale(1.04);
+                filter: blur(0);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes animStardustDissolve {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-24px) scale(1.05);
+                filter: blur(12px);
+            }
+        }
+
+        .anim-in-float { animation: animStardustIn 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .anim-in-zoom { animation: animNeonZoom 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .anim-in-bloom { animation: animHeartBloom 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+        .anim-out-dissolve { animation: animStardustDissolve 0.7s ease-in forwards !important; }
+
+        /* Shimmering Metallic Gradient Text */
+        .text-shimmer-title {
+            background: linear-gradient(90deg, #ffd1e3 0%, #ffffff 30%, #ff7eb3 55%, #fde68a 80%, #ffd1e3 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shineFlow 5s linear infinite;
+            filter: drop-shadow(0 0 18px rgba(255, 77, 141, 0.75)) drop-shadow(0 2px 10px rgba(0, 0, 0, 0.9));
+        }
+
+        @keyframes shineFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        .text-glow-body {
+            text-shadow:
+                0 0 16px rgba(251, 191, 36, 0.65),
+                0 0 32px rgba(255, 77, 141, 0.55),
+                0 2px 12px rgba(0, 0, 0, 0.95);
+        }
+
+        /* Start Button Pulse */
+        @keyframes pulseHeartBtn {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 28px rgba(255, 77, 141, 0.6), 0 0 65px rgba(192, 132, 252, 0.35);
+            }
+            50% {
+                transform: scale(1.06);
+                box-shadow: 0 0 45px rgba(255, 77, 141, 0.9), 0 0 95px rgba(192, 132, 252, 0.6);
+            }
+        }
+
+        .start-btn-pulse {
+            animation: pulseHeartBtn 2.3s infinite ease-in-out;
+        }
+
+        /* Overdrive active button glow */
+        .overdrive-active {
+            background: linear-gradient(90deg, #ff4d8d, #f59e0b, #ec4899) !important;
+            box-shadow: 0 0 25px rgba(255, 77, 141, 0.9), 0 0 45px rgba(251, 191, 36, 0.6) !important;
+            border-color: #fde68a !important;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 77, 141, 0.55);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 3D Galaxy & Heart Particle Canvas -->
+    <canvas id="galaxyCanvas"></canvas>
+    <div id="nebulaOverlay" class="nebula-overlay"></div>
+
+    <!-- Start Overlay Screen -->
+    <div id="startScreen" class="fixed inset-0 z-30 flex flex-col items-center justify-center px-6 text-center bg-[#04010a]/80 backdrop-blur-md transition-opacity duration-1000">
+        <div class="mb-5 relative">
+            <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-[#ff4d8d] via-[#c084fc] to-[#fbbf24] p-[2.5px] start-btn-pulse mx-auto flex items-center justify-center">
+                <div class="w-full h-full rounded-full bg-[#090414] flex items-center justify-center">
+                    <svg class="w-11 h-11 text-[#ff4d8d] drop-shadow-[0_0_14px_rgba(255,77,141,0.95)]" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-xs sm:text-sm uppercase tracking-[0.35em] text-purple-300/85 mb-2 font-semibold">Bản Giao Hưởng Vũ Trụ • 02:00</p>
+        <h1 class="font-romantic text-4xl sm:text-6xl md:text-7xl font-bold text-shimmer-title mb-3 py-1">
+            Vũ Trụ Yêu Thương
+        </h1>
+        <p id="startDedication" class="font-playfair italic text-base sm:text-lg text-amber-200/90 mb-3">
+            Dành tặng Em Yêu — Từ Anh
+        </p>
+        <p class="max-w-md text-xs sm:text-sm text-pink-100/80 leading-relaxed mb-8">
+            14 lời yêu thương xuyên suốt 6 kỳ quan thiên hà: Dải Ngân Hà, Trái Tim Pha Lê, Song Tâm Lồng Nhau, Vòng Vô Cực & Pháo Hoa Siêu Tân Tinh.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center gap-3">
+            <button id="startBtn" class="px-8 py-3.5 rounded-full bg-gradient-to-r from-[#ff4d8d] via-[#d946ef] to-[#9333ea] text-white font-semibold text-base sm:text-lg tracking-wide shadow-lg hover:brightness-110 active:scale-95 transition flex items-center gap-2.5 cursor-pointer">
+                <span>Bắt đầu hành trình 2 phút</span>
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3l14 9-14 9V3z"/>
+                </svg>
+            </button>
+
+            <button id="openCustomStartBtn" class="px-5 py-3 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-pink-100 text-sm font-medium transition cursor-pointer">
+                Tùy chỉnh tên, màu & 14 lời nhắn
+            </button>
+        </div>
+    </div>
+
+    <!-- Restore UI Floating Pill (Visible only when UI is hidden for screen recording) -->
+    <button id="restoreUiBtn" class="fixed top-4 right-4 z-30 hidden px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-xs text-pink-200/80 transition cursor-pointer">
+        Hiện điều khiển
+    </button>
+
+    <!-- Top Controls Bar -->
+    <div id="topControls" class="fixed top-3.5 left-3.5 right-3.5 z-20 flex flex-wrap items-center justify-between gap-2 opacity-0 pointer-events-none transition-opacity duration-700">
+        <!-- Morph Stage Indicator -->
+        <div class="flex items-center gap-2 bg-white/5 backdrop-blur-md border border-white/10 rounded-full px-3.5 py-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#ff4d8d] animate-ping"></span>
+            <span id="stageBadge" class="text-xs sm:text-sm font-medium text-pink-200/95 tracking-wide">Giai đoạn 1/6: Dải Ngân Hà</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex items-center gap-1.5 sm:gap-2">
+            <!-- Super Romantic Burst Mode Toggle -->
+            <button id="overdriveBtn" title="Kích hoạt chế độ bùng nổ sao & trái tim" class="px-3 py-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-pink-400/30 text-xs sm:text-sm font-semibold text-amber-200 transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+                <span>✨ Bùng Nổ</span>
+            </button>
+
+            <!-- Play / Pause -->
+            <button id="playPauseBtn" title="Tạm dừng / Tiếp tục" class="p-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-pink-100 transition active:scale-95 cursor-pointer">
+                <svg id="iconPause" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 9v6m4-6v6"/>
+                </svg>
+                <svg id="iconPlay" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 3l14 9-14 9V3z"/>
+                </svg>
+            </button>
+
+            <!-- Audio Toggle -->
+            <button id="audioToggleBtn" title="Bật/Tắt nhạc nền" class="p-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-pink-100 transition active:scale-95 cursor-pointer">
+                <svg id="iconSoundOn" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"/>
+                </svg>
+                <svg id="iconSoundOff" class="w-4 h-4 sm:w-5 sm:h-5 hidden text-rose-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/>
+                </svg>
+            </button>
+
+            <!-- Customize Modal -->
+            <button id="customizeBtn" title="Tùy chỉnh lời nhắn & màu sắc" class="p-2 sm:px-3.5 sm:py-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-xs sm:text-sm font-medium text-pink-100 transition active:scale-95 flex items-center gap-1.5 cursor-pointer">
+                <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/>
+                </svg>
+                <span class="hidden md:inline">Tùy chỉnh</span>
+            </button>
+
+            <!-- Hide UI Button (For clean screen recording) -->
+            <button id="hideUiBtn" title="Ẩn nút điều khiển để quay video màn hình" class="p-2 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/15 text-pink-100 transition active:scale-95 cursor-pointer">
+                <svg class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Kinetic Love Messages Overlay (14 Chapters) -->
+    <div class="message-stage">
+        <!-- Top Love Header -->
+        <div id="topMessageBox" class="love-card mt-6 sm:mt-4 opacity-0">
+            <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-white/5 border border-white/10 mb-2">
+                <span id="messageNumber" class="text-[11px] font-bold tracking-widest text-amber-300 uppercase">01 / 14</span>
+                <span class="text-white/30">•</span>
+                <span id="messageSubtitle" class="text-xs sm:text-sm uppercase tracking-[0.22em] text-pink-200/95 font-semibold"></span>
+            </div>
+            <h2 id="messageTitle" class="font-romantic text-3xl sm:text-5xl md:text-6xl font-bold text-shimmer-title leading-tight px-2"></h2>
+        </div>
+
+        <!-- Bottom Poetic Typewriter Caption -->
+        <div id="bottomMessageBox" class="love-card mb-4 sm:mb-6 opacity-0">
+            <p id="messageBody" class="font-serif-elegant italic text-xl sm:text-2xl md:text-3xl text-pink-50 text-glow-body leading-relaxed px-4 max-w-2xl mx-auto"></p>
+        </div>
+    </div>
+
+    <!-- Finale Action Card (Shown at 117s) -->
+    <div id="finaleOverlay" class="fixed inset-0 z-20 flex items-center justify-center px-5 pointer-events-none opacity-0 transition-opacity duration-1000">
+        <div id="finaleCard" class="bg-[#0d051d]/80 backdrop-blur-xl border border-pink-400/35 rounded-3xl p-6 sm:p-8 max-w-md w-full text-center shadow-[0_0_60px_rgba(255,77,141,0.4)] pointer-events-auto transform translate-y-4 transition-transform duration-700">
+            <div class="text-4xl mb-2">👑💖✨</div>
+            <h3 id="finaleHeading" class="font-romantic text-3xl sm:text-5xl font-bold text-shimmer-title mb-2">Anh Yêu Em Mãi Mãi</h3>
+            <p id="finaleSignature" class="font-playfair italic text-sm text-amber-200/90 mb-3">— Mãi thuộc về nhau —</p>
+            <p class="text-xs sm:text-sm text-pink-100/85 leading-relaxed mb-6">
+                Hành trình 2 phút khép lại, nhưng hành trình yêu thương của chúng ta sẽ còn kéo dài vô tận như dải thiên hà này.
+            </p>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <button id="replayBtn" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#ff4d8d] to-[#a855f7] text-white font-semibold text-sm shadow-lg hover:brightness-110 active:scale-95 transition cursor-pointer">
+                    Xem lại từ đầu
+                </button>
+                <button id="burstLoveBtn" class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-amber-300/40 text-amber-200 font-medium text-sm transition active:scale-95 cursor-pointer">
+                    Bắn pháo hoa tim 🎆
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Timeline Progress Bar with 6 Morph Milestones -->
+    <div id="bottomTimeline" class="fixed bottom-3.5 left-3.5 right-3.5 z-20 max-w-2xl mx-auto opacity-0 pointer-events-none transition-opacity duration-700">
+        <div class="bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl px-4 py-2.5">
+            <div class="flex items-center justify-between text-[11px] sm:text-xs text-pink-200/85 mb-1.5">
+                <span id="timeElapsed" class="font-mono">00:00</span>
+                <span class="text-pink-200/75 text-center truncate px-2">Vuốt xoay 3D • Chạm bắn pháo hoa • Nhấn giữ để bùng nổ</span>
+                <span class="font-mono">02:00</span>
+            </div>
+            <div id="progressTrack" class="w-full h-2 bg-white/10 rounded-full cursor-pointer relative flex items-center">
+                <div id="progressFill" class="h-full w-0 bg-gradient-to-r from-[#ff4d8d] via-[#c084fc] to-[#fbbf24] rounded-full transition-all duration-150"></div>
+                <!-- Stage Milestone Dots (18s, 40s, 62s, 85s, 105s) -->
+                <span title="18s: Trái Tim Pha Lê" style="left: 15%" class="w-1.5 h-1.5 rounded-full bg-white/70 absolute -translate-x-1/2 pointer-events-none"></span>
+                <span title="40s: Hai Trái Tim Lồng Nhau" style="left: 33.3%" class="w-1.5 h-1.5 rounded-full bg-white/70 absolute -translate-x-1/2 pointer-events-none"></span>
+                <span title="62s: Vòng Vô Cực 3D" style="left: 51.6%" class="w-1.5 h-1.5 rounded-full bg-white/70 absolute -translate-x-1/2 pointer-events-none"></span>
+                <span title="85s: Trái Tim Siêu Tân Tinh" style="left: 70.8%" class="w-1.5 h-1.5 rounded-full bg-white/70 absolute -translate-x-1/2 pointer-events-none"></span>
+                <span title="105s: Pháo Hoa Trái Tim" style="left: 87.5%" class="w-1.5 h-1.5 rounded-full bg-amber-300 absolute -translate-x-1/2 pointer-events-none"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customize Messages & Theme Modal -->
+    <div id="customizeModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="bg-[#110722] border border-pink-400/30 rounded-3xl max-w-xl w-full p-5 sm:p-6 shadow-2xl max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                <h3 class="font-romantic text-2xl sm:text-3xl font-bold text-pink-200">Tùy Chỉnh Vũ Trụ Yêu Thương</h3>
+                <button id="closeModalBtn" class="p-2 rounded-full hover:bg-white/10 text-pink-200 transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="overflow-y-auto py-4 space-y-4 pr-1 text-sm">
+                <!-- Names -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-pink-200/90 font-medium mb-1">Tên người nhận (Người yêu):</label>
+                        <input id="inputLoverName" type="text" placeholder="Em Yêu, Công Chúa Nhỏ..." class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-pink-400">
+                    </div>
+                    <div>
+                        <label class="block text-pink-200/90 font-medium mb-1">Tên người gửi (Bạn):</label>
+                        <input id="inputSenderName" type="text" placeholder="Anh, Người thương em..." class="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/15 text-white focus:outline-none focus:border-pink-400">
+                    </div>
+                </div>
+
+                <!-- Color Theme Selector -->
+                <div>
+                    <label class="block text-pink-200/90 font-medium mb-1.5">Chủ đề màu sắc thiên hà:</label>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="themeSelector">
+                        <button type="button" data-theme="pink_nebula" class="theme-chip px-3 py-2 rounded-xl border border-pink-400 bg-pink-500/20 text-xs font-semibold text-pink-100 flex items-center justify-center gap-1.5 cursor-pointer">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#ff4d8d]"></span> Hồng Tinh Vân
+                        </button>
+                        <button type="button" data-theme="dreamy_violet" class="theme-chip px-3 py-2 rounded-xl border border-white/15 bg-white/5 text-xs font-semibold text-purple-200 flex items-center justify-center gap-1.5 cursor-pointer">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#c084fc]"></span> Tím Mộng Mơ
+                        </button>
+                        <button type="button" data-theme="royal_gold" class="theme-chip px-3 py-2 rounded-xl border border-white/15 bg-white/5 text-xs font-semibold text-amber-200 flex items-center justify-center gap-1.5 cursor-pointer">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#fbbf24]"></span> Vàng Hoàng Kim
+                        </button>
+                        <button type="button" data-theme="aurora_cyan" class="theme-chip px-3 py-2 rounded-xl border border-white/15 bg-white/5 text-xs font-semibold text-teal-200 flex items-center justify-center gap-1.5 cursor-pointer">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#2dd4bf]"></span> Xanh Cực Quang
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Editable 14 Love Messages List -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-pink-200/90 font-medium">Danh sách 14 lời yêu thương (tự động phát trong 2 phút):</label>
+                    </div>
+                    <div id="customMessagesList" class="space-y-2.5 max-h-60 overflow-y-auto pr-1">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                <button id="resetDefaultBtn" class="px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 text-pink-200 text-xs sm:text-sm transition cursor-pointer">
+                    Khôi phục mặc định
+                </button>
+                <button id="saveCustomBtn" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-[#ff4d8d] to-[#a855f7] text-white font-semibold text-xs sm:text-sm shadow-md hover:brightness-110 transition cursor-pointer">
+                    Lưu & Phát Ngay
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 1. CONFIGURATION, THEMES & 14 ROMANTIC CHAPTERS (120 SECONDS)
+         * ============================================================================
+         */
+        const TOTAL_DURATION = 120;
+        let loverName = "Em Yêu";
+        let senderName = "Anh";
+        let currentThemeKey = "pink_nebula";
+
+        const GALAXY_THEMES = {
+            pink_nebula: {
+                primary: ['#ff4d8d', '#ff75a0', '#ff9ebb', '#e879f9', '#c084fc', '#fbbf24'],
+                secondary: ['#fbbf24', '#fcd34d', '#ff4d8d', '#ffffff'],
+                nebulaCss: `
+                    radial-gradient(circle at 18% 22%, rgba(192, 132, 252, 0.15) 0%, transparent 45%),
+                    radial-gradient(circle at 82% 78%, rgba(255, 77, 141, 0.18) 0%, transparent 50%),
+                    radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.06) 0%, transparent 65%)
+                `,
+                coreRgb: '255, 77, 141'
+            },
+            dreamy_violet: {
+                primary: ['#c084fc', '#a855f7', '#e879f9', '#818cf8', '#f472b6', '#fde047'],
+                secondary: ['#e879f9', '#38bdf8', '#c084fc', '#ffffff'],
+                nebulaCss: `
+                    radial-gradient(circle at 20% 25%, rgba(139, 92, 246, 0.2) 0%, transparent 48%),
+                    radial-gradient(circle at 80% 75%, rgba(232, 121, 249, 0.16) 0%, transparent 52%),
+                    radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.07) 0%, transparent 65%)
+                `,
+                coreRgb: '192, 132, 252'
+            },
+            royal_gold: {
+                primary: ['#fbbf24', '#f59e0b', '#fde047', '#fb7185', '#ff4d8d', '#fffbeb'],
+                secondary: ['#ffffff', '#fde68a', '#f43f5e', '#fbbf24'],
+                nebulaCss: `
+                    radial-gradient(circle at 22% 20%, rgba(251, 191, 36, 0.18) 0%, transparent 48%),
+                    radial-gradient(circle at 78% 80%, rgba(244, 63, 94, 0.15) 0%, transparent 50%),
+                    radial-gradient(circle at 50% 50%, rgba(253, 224, 71, 0.08) 0%, transparent 65%)
+                `,
+                coreRgb: '251, 191, 36'
+            },
+            aurora_cyan: {
+                primary: ['#2dd4bf', '#38bdf8', '#818cf8', '#f472b6', '#a7f3d0', '#fde047'],
+                secondary: ['#5eead4', '#f472b6', '#bae6fd', '#ffffff'],
+                nebulaCss: `
+                    radial-gradient(circle at 18% 25%, rgba(45, 212, 191, 0.18) 0%, transparent 48%),
+                    radial-gradient(circle at 82% 75%, rgba(56, 189, 248, 0.16) 0%, transparent 52%),
+                    radial-gradient(circle at 50% 50%, rgba(244, 114, 182, 0.08) 0%, transparent 65%)
+                `,
+                coreRgb: '45, 212, 191'
+            }
+        };
+
+        // 14 Poetic Love Messages (Editable by user)
+        function createDefaultMessages(toName, fromName) {
+            return [
+                {
+                    subtitle: `Gửi ${toName} Của ${fromName}`,
+                    title: "Giữa Hàng Tỷ Vì Sao Lấp Lánh...",
+                    body: "Vũ trụ rộng lớn đến vô cùng, nhưng ánh mắt anh chỉ dừng lại ở duy nhất một ngôi sao mang tên em."
+                },
+                {
+                    subtitle: "Vụ Nổ Big Bang Của Trái Tim",
+                    title: "Khoảnh Khắc Ta Gặp Nhau",
+                    body: "Giây phút em mỉm cười, cả bầu trời tĩnh lặng trong anh bỗng bừng sáng thành dải ngân hà rực rỡ."
+                },
+                {
+                    subtitle: "Hình Hài Của Nỗi Nhớ",
+                    title: "Trái Tim Pha Lê Dành Riêng Em",
+                    body: "Từng hạt bụi sao đang kết lại thành nhịp đập, như cách từng ngày nỗi nhớ em lớn dần trong tim anh."
+                },
+                {
+                    subtitle: "Lắng Nghe Nhịp Đập Này Nhé",
+                    title: "Mỗi Nhịp Đập Đều Gọi Tên Em",
+                    body: `Chỉ cần nghĩ đến ${toName}, trái tim anh lại rung lên những giai điệu ngọt ngào và bình yên nhất.`
+                },
+                {
+                    subtitle: "Thương Em Từ Những Điều Nhỏ Bé",
+                    title: "Anh Thương Nụ Cười Trong Veo Ấy",
+                    body: "Thương cả những lúc em giận hờn vu vơ, thương ánh mắt dịu dàng làm tan chảy mọi mệt mỏi trong anh."
+                },
+                {
+                    subtitle: "Hai Quỹ Đạo Định Mệnh",
+                    title: "Hai Trái Tim Hòa Chung Một Nhịp",
+                    body: "Giữa dòng người vội vã, thật may mắn vì trái tim anh và trái tim em đã tìm thấy nhau và lồng vào nhau."
+                },
+                {
+                    subtitle: "Điểm Tựa Bình Yên",
+                    title: "Em Là Nhà, Là Cả Thanh Xuân",
+                    body: "Dù ngoài kia có giông bão thế nào, chỉ cần nắm tay em, anh thấy mình sở hữu cả thế giới."
+                },
+                {
+                    subtitle: "Vòng Vô Cực Tình Yêu",
+                    title: "Yêu Em Hôm Nay, Ngày Mai Và Mãi Mãi",
+                    body: "Tình yêu anh dành cho em không có điểm bắt đầu cũng chẳng có điểm kết thúc, cứ xoay tròn vĩnh cửu."
+                },
+                {
+                    subtitle: "Vượt Qua Mọi Khoảng Cách",
+                    title: "Dù Ở Đâu, Anh Vẫn Hướng Về Em",
+                    body: "Như các hành tinh luôn xoay quanh mặt trời, mọi suy nghĩ và yêu thương của anh đều lấy em làm tâm điểm."
+                },
+                {
+                    subtitle: "Lời Hứa Dưới Ánh Sao",
+                    title: "Cùng Nhau Đi Qua Bốn Mùa Thương Nhớ",
+                    body: "Xuân hạ thu đông, nắng ấm hay mưa rơi, anh nguyện luôn ở bên che chở và lắng nghe em mỗi ngày."
+                },
+                {
+                    subtitle: "Trái Tim Siêu Tân Tinh",
+                    title: "Cảm Ơn Em Đã Đến Bên Đời Anh",
+                    body: `Cảm ơn ${toName} đã luôn dịu dàng, kiên nhẫn và biến những ngày bình dị nhất trở thành phép màu.`
+                },
+                {
+                    subtitle: "Điều Ước Duy Nhất",
+                    title: "Mong Em Luôn Hạnh Phúc Và Rạng Rỡ",
+                    body: "Nụ cười của em chính là ánh sáng đẹp nhất sưởi ấm cả vũ trụ nhỏ bé của hai chúng ta."
+                },
+                {
+                    subtitle: "Cao Trào Vũ Trụ Yêu Thương",
+                    title: "Bầu Trời Pháo Hoa Dành Tặng Em",
+                    body: "Ngàn vì sao đang bung nở chúc phúc cho câu chuyện tình yêu đẹp nhất mà anh từng viết cùng em."
+                },
+                {
+                    subtitle: `Từ ${fromName} Gửi ${toName}`,
+                    title: `Anh Yêu ${toName} Nhiều Hơn Cả Vũ Trụ!`,
+                    body: "Nắm chặt tay anh nhé, chúng ta sẽ cùng nhau đi đến tận cùng của thời gian và hạnh phúc."
+                }
+            ];
+        }
+
+        let loveMessages = createDefaultMessages(loverName, senderName);
+
+        // Floating 3D Space Wishes (drifting in background)
+        const FLOATING_SPACE_WORDS = [
+            "Thương em 💖", "Mãi bên nhau ✨", "Bình yên của anh", "Cảm ơn em đã đến",
+            "Yêu em nhiều hơn hôm qua", "My Universe 🌌", "Forever & Always", "Hạnh phúc nhé",
+            "Định mệnh của anh", "Nắm tay anh nhé", "Trái tim này là của em", "Ngọt ngào nhất",
+            "Thanh xuân có em", "Thiên hà của đôi ta", "Love You 3000 💫", "Mãi thương em"
+        ];
+
+        // 6 Morphing Stages across 120 seconds
+        function getMorphStage(sec) {
+            if (sec < 18) {
+                return { index: 1, name: "Giai đoạn 1/6: Dải Ngân Hà Xoắn Ốc", mode: "galaxy", beatIntensity: 0.35 };
+            } else if (sec < 40) {
+                return { index: 2, name: "Giai đoạn 2/6: Trái Tim Pha Lê", mode: "single_heart", beatIntensity: 1.15 };
+            } else if (sec < 62) {
+                return { index: 3, name: "Giai đoạn 3/6: Song Tâm Lồng Nhau", mode: "double_hearts", beatIntensity: 1.0 };
+            } else if (sec < 85) {
+                return { index: 4, name: "Giai đoạn 4/6: Vòng Vô Cực Vĩnh Cửu", mode: "infinity_loop", beatIntensity: 0.75 };
+            } else if (sec < 105) {
+                return { index: 5, name: "Giai đoạn 5/6: Trái Tim Siêu Tân Tinh", mode: "supernova_heart", beatIntensity: 1.3 };
+            } else {
+                return { index: 6, name: "Giai đoạn 6/6: Pháo Hoa Trái Tim 3D", mode: "fireworks_crown", beatIntensity: 1.45 };
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 2. ENHANCED ROMANTIC AUDIO ENGINE (PIANO, WARM SPACE PAD & HARP CHIMES)
+         * ============================================================================
+         */
+        class RomanticAudioEngine {
+            constructor() {
+                this.ctx = null;
+                this.isMuted = false;
+                this.isPlaying = false;
+                this.intervalId = null;
+                this.step = 0;
+
+                // Emotional chord progression (Fmaj9 -> Dm9 -> Bbmaj7 -> Csus4/C)
+                this.chords = [
+                    [174.61, 220.00, 261.63, 329.63, 392.00, 523.25],
+                    [146.83, 174.61, 220.00, 261.63, 329.63, 440.00],
+                    [116.54, 174.61, 220.00, 261.63, 349.23, 466.16],
+                    [130.81, 196.00, 246.94, 293.66, 392.00, 523.25]
+                ];
+            }
+
+            init() {
+                if (!this.ctx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                }
+                if (this.ctx.state === 'suspended') {
+                    this.ctx.resume();
+                }
+            }
+
+            playNote(freq, duration = 2.8, volume = 0.055, type = 'sine') {
+                if (!this.ctx || this.isMuted) return;
+                const now = this.ctx.currentTime;
+
+                const osc = this.ctx.createOscillator();
+                const osc2 = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, now);
+
+                osc2.type = 'triangle';
+                osc2.frequency.setValueAtTime(freq * 2, now);
+
+                const overtoneGain = this.ctx.createGain();
+                overtoneGain.gain.setValueAtTime(volume * 0.25, now);
+                overtoneGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.65);
+
+                gain.gain.setValueAtTime(0.0001, now);
+                gain.gain.linearRampToValueAtTime(volume, now + 0.07);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+                osc.connect(gain);
+                osc2.connect(overtoneGain);
+                overtoneGain.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                osc.start(now);
+                osc2.start(now);
+                osc.stop(now + duration + 0.1);
+                osc2.stop(now + duration + 0.1);
+            }
+
+            playPadChord(chord, volume = 0.025) {
+                if (!this.ctx || this.isMuted) return;
+                // Soft warm pad swell on root & fifth
+                this.playNote(chord[0] * 0.5, 4.5, volume * 1.4, 'sine');
+                this.playNote(chord[2], 4.2, volume, 'sine');
+                this.playNote(chord[3], 4.2, volume * 0.85, 'sine');
+            }
+
+            playSparkleChime() {
+                if (!this.ctx || this.isMuted) return;
+                const notes = [523.25, 659.25, 783.99, 880.00, 1046.50, 1318.51];
+                const freq = notes[Math.floor(Math.random() * notes.length)];
+                this.playNote(freq, 1.5, 0.045, 'sine');
+            }
+
+            start() {
+                this.init();
+                if (this.isPlaying) return;
+                this.isPlaying = true;
+
+                this.intervalId = setInterval(() => {
+                    if (this.isMuted || isPaused) return;
+                    const chordIndex = Math.floor(this.step / 8) % this.chords.length;
+                    const chord = this.chords[chordIndex];
+                    const noteInChord = this.step % 8;
+
+                    // Emotional climax boost after 60 seconds
+                    const isClimax = elapsedSeconds > 60;
+                    const volScale = isClimax ? 1.25 : 1.0;
+
+                    if (noteInChord === 0) {
+                        this.playPadChord(chord, 0.024 * volScale);
+                    }
+
+                    const pattern = [0, 1, 2, 3, 4, 5, 3, 2];
+                    const freq = chord[pattern[noteInChord]];
+                    this.playNote(freq, 2.5, 0.045 * volScale, 'sine');
+
+                    // Extra high octave shimmer during climax
+                    if (isClimax && (noteInChord === 3 || noteInChord === 5)) {
+                        this.playNote(chord[5] * 2, 1.8, 0.02, 'sine');
+                    }
+
+                    this.step++;
+                }, 480);
+            }
+
+            toggleMute() {
+                this.isMuted = !this.isMuted;
+                return this.isMuted;
+            }
+        }
+
+        const audioEngine = new RomanticAudioEngine();
+
+        /**
+         * ============================================================================
+         * 3. 3D MORPHING PARTICLE ENGINE (GALAXY, HEART, DOUBLE HEART, INFINITY, CROWN)
+         * ============================================================================
+         */
+        const canvas = document.getElementById('galaxyCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+
+        // Camera & Interaction State
+        let rotY = 0;
+        let rotX = 0.16;
+        let targetRotY = 0;
+        let targetRotX = 0.16;
+        let velRotY = 0.0045;
+        let velRotX = 0;
+        let isDragging = false;
+        let isHoldingBurst = false;
+        let manualOverdrive = false;
+        let lastPointerX = 0;
+        let lastPointerY = 0;
+
+        // Timeline State
+        let isStarted = false;
+        let isPaused = false;
+        let elapsedSeconds = 0;
+        let lastTimestamp = 0;
+        let currentMsgIndex = -1;
+        let finaleShown = false;
+        let typewriterTimer = null;
+
+        // Parametric 3D Heart Generator
+        function sample3DHeart(scale = 1, offsetX = 0, offsetY = 0, offsetZ = 0, tiltZ = 0) {
+            const t = Math.random() * Math.PI * 2;
+            const r = Math.pow(Math.random(), 0.34);
+
+            const hx = 16 * Math.pow(Math.sin(t), 3) * r * scale;
+            const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * r * scale;
+            const zThickness = (1 - Math.abs(Math.cos(t)) * 0.35) * 6.5 * scale;
+            const hz = ((Math.random() - 0.5) * 2) * zThickness * Math.sqrt(Math.max(0, 1 - r * r * 0.65));
+
+            // Optional tilt around Z axis (for intertwined double hearts)
+            const cosT = Math.cos(tiltZ);
+            const sinT = Math.sin(tiltZ);
+            const rx = hx * cosT - hy * sinT;
+            const ry = hx * sinT + hy * cosT;
+
+            return {
+                x: rx + offsetX,
+                y: ry - 1.2 * scale + offsetY,
+                z: hz + offsetZ
+            };
+        }
+
+        // Parametric 3D Infinity Loop (Lemniscate of Bernoulli with 3D ribbon wave)
+        function sample3DInfinity(index, total) {
+            const t = (index / total) * Math.PI * 2 + (Math.random() - 0.5) * 0.08;
+            const a = 22;
+            const denom = 1 + Math.sin(t) * Math.sin(t);
+            const spread = (Math.random() - 0.5) * 2.6;
+
+            const x = (a * Math.cos(t)) / denom + (Math.random() - 0.5) * 1.4;
+            const y = (a * Math.sin(t) * Math.cos(t)) / denom + spread;
+            const z = Math.sin(t * 2) * 5.5 + (Math.random() - 0.5) * 2.2;
+
+            return { x, y, z, t };
+        }
+
+        // Particle Counts
+        const MAIN_PARTICLE_COUNT = window.innerWidth < 640 ? 1800 : 2800;
+        const RING_PARTICLE_COUNT = window.innerWidth < 640 ? 650 : 1100;
+        const BG_STAR_COUNT = 260;
+
+        const particles = [];
+        const ringParticles = [];
+        const bgStars = [];
+        const shootingStars = [];
+        const shockwaves = [];
+        const burstHearts = [];
+        const cursorTrail = [];
+        const floatingWords = [];
+
+        // Initialize Main Morphing Particles with precomputed target shapes
+        for (let i = 0; i < MAIN_PARTICLE_COUNT; i++) {
+            // Shape 1: Spiral Galaxy
+            const arm = (i % 4) * (Math.PI * 0.5);
+            const dist = 3 + Math.pow(Math.random(), 0.75) * 32;
+            const spiralAngle = arm + dist * 0.19 + (Math.random() - 0.5) * 0.45;
+            const gx = Math.cos(spiralAngle) * dist;
+            const gy = (Math.random() - 0.5) * (4.5 - dist * 0.08);
+            const gz = Math.sin(spiralAngle) * dist;
+
+            // Shape 2: Single Giant Crystal 3D Heart
+            const h1 = sample3DHeart(1.02);
+
+            // Shape 3: Double Intertwined Hearts (Half particles form Left Heart, Half form Right Heart)
+            const isLeftHeart = i % 2 === 0;
+            const h2 = isLeftHeart
+                ? sample3DHeart(0.72, -7.2, -1.2, -1.5, -0.25)
+                : sample3DHeart(0.72, 7.2, 1.2, 1.5, 0.25);
+
+            // Shape 4: 3D Infinity Loop
+            const inf = sample3DInfinity(i, MAIN_PARTICLE_COUNT);
+
+            particles.push({
+                // Current pos
+                x: gx, y: gy, z: gz,
+                // Target shapes
+                gx, gy, gz,
+                h1x: h1.x, h1y: h1.y, h1z: h1.z,
+                h2x: h2.x, h2y: h2.y, h2z: h2.z,
+                isLeftHeart,
+                infX: inf.x, infY: inf.y, infZ: inf.z, infT: inf.t,
+                // Visual properties
+                size: 1.0 + Math.random() * 2.1,
+                colorIndex: i % 6,
+                isAccent: i % 5 === 0,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        // Initialize Multi-layered Saturn Ring around the Heart
+        for (let i = 0; i < RING_PARTICLE_COUNT; i++) {
+            const band = i % 2 === 0 ? 19 + Math.random() * 7 : 28 + Math.random() * 9;
+            ringParticles.push({
+                angle: Math.random() * Math.PI * 2,
+                radius: band,
+                yOffset: (Math.random() - 0.5) * 1.8,
+                orbitSpeed: (0.0025 + Math.random() * 0.004) * (i % 2 === 0 ? 1 : -0.7),
+                size: 0.8 + Math.random() * 1.6,
+                colorIndex: i % 6,
+                alpha: 0.35 + Math.random() * 0.65
+            });
+        }
+
+        // Initialize Background Twinkling Stars
+        for (let i = 0; i < BG_STAR_COUNT; i++) {
+            bgStars.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                size: Math.random() * 1.7 + 0.3,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        // Initialize 3D Floating Space Love Wishes
+        for (let i = 0; i < FLOATING_SPACE_WORDS.length; i++) {
+            const angle = (i / FLOATING_SPACE_WORDS.length) * Math.PI * 2;
+            const radius = 22 + (i % 3) * 7;
+            floatingWords.push({
+                text: FLOATING_SPACE_WORDS[i],
+                x: Math.cos(angle) * radius,
+                y: ((i % 5) - 2) * 7.5,
+                z: Math.sin(angle) * radius,
+                orbitSpeed: 0.0018 + (i % 3) * 0.0006,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+
+        // Helper: Spawn Interactive Mini Hearts & Fireworks
+        function spawnHeartFirework(screenX, screenY, count = 18, isBig = false) {
+            const palette = GALAXY_THEMES[currentThemeKey].primary;
+            for (let i = 0; i < count; i++) {
+                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.35;
+                // Heart-shaped burst velocity distribution!
+                const t = angle;
+                const heartVx = 16 * Math.pow(Math.sin(t), 3) * 0.22;
+                const heartVy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 0.22;
+
+                const speedMult = (isBig ? 1.45 : 1.0) * (0.7 + Math.random() * 0.6);
+                burstHearts.push({
+                    x: screenX,
+                    y: screenY,
+                    vx: heartVx * speedMult + (Math.random() - 0.5) * 1.2,
+                    vy: heartVy * speedMult + (Math.random() - 0.5) * 1.2,
+                    size: (isBig ? 10 : 7) + Math.random() * 11,
+                    alpha: 1,
+                    decay: 0.011 + Math.random() * 0.009,
+                    color: palette[Math.floor(Math.random() * palette.length)],
+                    rotation: (Math.random() - 0.5) * 0.6
+                });
+            }
+            audioEngine.playSparkleChime();
+        }
+
+        // Helper: Spawn Shockwave Ring from Heart Center
+        function spawnShockwave() {
+            shockwaves.push({
+                radius: 4,
+                maxRadius: Math.min(width, height) * 0.48,
+                alpha: 0.65,
+                speed: 4.5
+            });
+        }
+
+        // Draw 2D Mini Heart Shape
+        function drawMiniHeart(ctx, x, y, size, color, alpha, rotation = 0) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(rotation);
+            ctx.globalAlpha = Math.max(0, alpha);
+            ctx.fillStyle = color;
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 12;
+
+            ctx.beginPath();
+            const s = size * 0.5;
+            ctx.moveTo(0, s * 0.4);
+            ctx.bezierCurveTo(-s, -s * 0.5, -s * 1.8, s * 0.5, 0, s * 1.6);
+            ctx.bezierCurveTo(s * 1.8, s * 0.5, s, -s * 0.5, 0, s * 0.4);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        // 3D Projection Helper
+        function project3D(x, y, z, cosY, sinY, cosX, sinX, baseScale, fov = 440) {
+            const x1 = x * cosY - z * sinY;
+            const z1 = z * cosY + x * sinY;
+
+            const y2 = y * cosX - z1 * sinX;
+            const z2 = z1 * cosX + y * sinX;
+
+            const depth = fov / (fov + z2 * baseScale + 230);
+            return {
+                px: width * 0.5 + x1 * baseScale * depth,
+                py: height * 0.5 + y2 * baseScale * depth,
+                scale: depth,
+                z: z2
+            };
+        }
+
+        /**
+         * ============================================================================
+         * 4. TIMELINE & LUMINOUS TYPEWRITER MESSAGE CONTROLLER
+         * ============================================================================
+         */
+        const topMessageBox = document.getElementById('topMessageBox');
+        const bottomMessageBox = document.getElementById('bottomMessageBox');
+        const messageNumberEl = document.getElementById('messageNumber');
+        const messageSubtitleEl = document.getElementById('messageSubtitle');
+        const messageTitleEl = document.getElementById('messageTitle');
+        const messageBodyEl = document.getElementById('messageBody');
+        const stageBadgeEl = document.getElementById('stageBadge');
+        const progressFillEl = document.getElementById('progressFill');
+        const timeElapsedEl = document.getElementById('timeElapsed');
+        const finaleOverlay = document.getElementById('finaleOverlay');
+        const finaleCard = document.getElementById('finaleCard');
+
+        function formatTime(sec) {
+            const clamped = Math.max(0, Math.min(TOTAL_DURATION, Math.floor(sec)));
+            const m = String(Math.floor(clamped / 60)).padStart(2, '0');
+            const s = String(clamped % 60).padStart(2, '0');
+            return `${m}:${s}`;
+        }
+
+        function runTypewriter(element, fullText) {
+            if (typewriterTimer) clearInterval(typewriterTimer);
+            element.textContent = "";
+            let idx = 0;
+            const speed = Math.max(18, Math.min(34, Math.floor(2400 / Math.max(1, fullText.length))));
+            typewriterTimer = setInterval(() => {
+                if (isPaused) return;
+                idx++;
+                element.textContent = fullText.slice(0, idx);
+                if (idx >= fullText.length) {
+                    clearInterval(typewriterTimer);
+                }
+            }, speed);
+        }
+
+        function showChapterMessage(index) {
+            const msg = loveMessages[index];
+            if (!msg) return;
+
+            // Stardust Dissolve Exit
+            topMessageBox.classList.add('anim-out-dissolve');
+            bottomMessageBox.classList.add('anim-out-dissolve');
+
+            setTimeout(() => {
+                messageNumberEl.textContent = `${String(index + 1).padStart(2, '0')} / ${loveMessages.length}`;
+                messageSubtitleEl.textContent = msg.subtitle;
+                messageTitleEl.textContent = msg.title;
+
+                const animClasses = ['anim-in-float', 'anim-in-zoom', 'anim-in-bloom'];
+                const chosenAnim = animClasses[index % animClasses.length];
+
+                topMessageBox.className = 'love-card mt-6 sm:mt-4 opacity-0';
+                bottomMessageBox.className = 'love-card mb-4 sm:mb-6 opacity-0';
+                void topMessageBox.offsetWidth;
+
+                topMessageBox.classList.add(chosenAnim);
+                setTimeout(() => {
+                    bottomMessageBox.classList.add('anim-in-float');
+                    runTypewriter(messageBodyEl, `"${msg.body}"`);
+                }, 260);
+
+                // Celebratory mini heart burst on each new love message
+                spawnHeartFirework(width * 0.5, height * 0.5, 14, false);
+            }, 450);
+        }
+
+        function updateTimeline(dt) {
+            if (!isStarted || isPaused) return;
+
+            const isOverdrive = manualOverdrive || isHoldingBurst;
+            elapsedSeconds += dt;
+
+            // Update Progress Bar & Time
+            const pct = Math.min(100, (elapsedSeconds / TOTAL_DURATION) * 100);
+            progressFillEl.style.width = `${pct}%`;
+            timeElapsedEl.textContent = formatTime(elapsedSeconds);
+
+            // Update 6 Morph Stage Badge
+            const stage = getMorphStage(elapsedSeconds);
+            stageBadgeEl.textContent = stage.name;
+
+            // Determine active message out of 14 (each ~8.57 seconds)
+            const segmentLen = TOTAL_DURATION / loveMessages.length;
+            let msgIdx = Math.floor(elapsedSeconds / segmentLen);
+            if (msgIdx >= loveMessages.length) msgIdx = loveMessages.length - 1;
+
+            if (msgIdx !== currentMsgIndex) {
+                currentMsgIndex = msgIdx;
+                showChapterMessage(msgIdx);
+            }
+
+            // Stage 6 (105s-120s) or Overdrive Mode: Auto Heart Fireworks!
+            if ((stage.mode === "fireworks_crown" || isOverdrive) && Math.random() < (isOverdrive ? 0.14 : 0.065)) {
+                const fx = width * (0.18 + Math.random() * 0.64);
+                const fy = height * (0.2 + Math.random() * 0.55);
+                spawnHeartFirework(fx, fy, isOverdrive ? 20 : 16, true);
+            }
+
+            // Show Finale Card at 117 seconds
+            if (elapsedSeconds >= TOTAL_DURATION - 2.5 && !finaleShown) {
+                finaleShown = true;
+                document.getElementById('finaleHeading').textContent = `Anh Yêu ${loverName} Mãi Mãi`;
+                document.getElementById('finaleSignature').textContent = `— ${senderName} & ${loverName} • Vĩnh Cửu —`;
+                finaleOverlay.classList.remove('opacity-0', 'pointer-events-none');
+                finaleCard.classList.remove('translate-y-4');
+                spawnHeartFirework(width * 0.5, height * 0.45, 32, true);
+            }
+        }
+
+        /**
+         * ============================================================================
+         * 5. MAIN 60FPS 3D RENDER LOOP
+         * ============================================================================
+         */
+        let lastBeatPulse = 0;
+
+        function renderLoop(timestamp) {
+            if (!lastTimestamp) lastTimestamp = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+            lastTimestamp = timestamp;
+
+            updateTimeline(dt);
+
+            const theme = GALAXY_THEMES[currentThemeKey];
+            const isOverdrive = manualOverdrive || isHoldingBurst;
+            const timeSec = timestamp * 0.001;
+
+            // Clear Canvas
+            ctx.fillStyle = '#04010a';
+            ctx.fillRect(0, 0, width, height);
+
+            // Central Radial Nebula Glow
+            const coreGlow = ctx.createRadialGradient(
+                width * 0.5, height * 0.5, 10,
+                width * 0.5, height * 0.5, Math.min(width, height) * 0.5
+            );
+            coreGlow.addColorStop(0, `rgba(${theme.coreRgb}, ${isOverdrive ? 0.28 : 0.18})`);
+            coreGlow.addColorStop(0.55, `rgba(${theme.coreRgb}, 0.05)`);
+            coreGlow.addColorStop(1, 'rgba(4, 1, 10, 0)');
+            ctx.fillStyle = coreGlow;
+            ctx.fillRect(0, 0, width, height);
+
+            // 1. Twinkling Background Stars
+            for (let i = 0; i < bgStars.length; i++) {
+                const s = bgStars[i];
+                const alpha = 0.25 + 0.7 * Math.abs(Math.sin(timeSec * 1.6 + s.phase));
+                ctx.fillStyle = `rgba(255, 245, 252, ${alpha})`;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // 2. Shooting Stars (More frequent in later stages or overdrive)
+            const stage = getMorphStage(elapsedSeconds);
+            const meteorChance = isOverdrive ? 0.12 : (elapsedSeconds > 80 ? 0.055 : 0.025);
+            if (Math.random() < meteorChance && shootingStars.length < 5) {
+                shootingStars.push({
+                    x: Math.random() * width * 0.85,
+                    y: Math.random() * height * 0.35,
+                    vx: 10 + Math.random() * 8,
+                    vy: 4.5 + Math.random() * 4.5,
+                    length: 80 + Math.random() * 100,
+                    alpha: 1
+                });
+            }
+
+            for (let i = shootingStars.length - 1; i >= 0; i--) {
+                const ss = shootingStars[i];
+                ss.x += ss.vx;
+                ss.y += ss.vy;
+                ss.alpha -= 0.017;
+                if (ss.alpha <= 0) {
+                    shootingStars.splice(i, 1);
+                    continue;
+                }
+                const grad = ctx.createLinearGradient(ss.x, ss.y, ss.x - ss.length, ss.y - ss.length * 0.5);
+                grad.addColorStop(0, `rgba(255, 255, 255, ${ss.alpha})`);
+                grad.addColorStop(0.4, `rgba(${theme.coreRgb}, ${ss.alpha * 0.65})`);
+                grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 2.2;
+                ctx.beginPath();
+                ctx.moveTo(ss.x, ss.y);
+                ctx.lineTo(ss.x - ss.length, ss.y - ss.length * 0.5);
+                ctx.stroke();
+            }
+
+            // 3. Heartbeat Wave & Shockwave Ring Trigger
+            const beatFreq = isOverdrive ? 1.55 : 1.18;
+            const beatPhase = (timeSec * beatFreq) % 1;
+            const lub = Math.exp(-Math.pow((beatPhase - 0.15) * 14, 2));
+            const dub = 0.65 * Math.exp(-Math.pow((beatPhase - 0.36) * 14, 2));
+            const pulseMag = (lub + dub) * stage.beatIntensity * (isOverdrive ? 1.35 : 1.0);
+            const heartScale = 1 + pulseMag * 0.13;
+
+            // Emit shockwave ring on strong heartbeat peaks during heart stages
+            if (lub > 0.88 && lastBeatPulse <= 0.88 && stage.mode !== "galaxy" && stage.mode !== "infinity_loop") {
+                spawnShockwave();
+            }
+            lastBeatPulse = lub;
+
+            // Render Expanding Shockwave Rings
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const sw = shockwaves[i];
+                sw.radius += sw.speed;
+                sw.alpha -= 0.011;
+                if (sw.alpha <= 0 || sw.radius >= sw.maxRadius) {
+                    shockwaves.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.strokeStyle = `rgba(${theme.coreRgb}, ${sw.alpha * 0.45})`;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.ellipse(width * 0.5, height * 0.5, sw.radius * 1.15, sw.radius * 0.85, 0, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 4. Camera Rotation with Inertia
+            if (!isDragging && !isPaused) {
+                const spinRate = isOverdrive ? 0.016 : 0.0052;
+                targetRotY += spinRate;
+            }
+            rotY += (targetRotY - rotY) * 0.08;
+            rotX += (targetRotX - rotX) * 0.08;
+
+            const cosY = Math.cos(rotY);
+            const sinY = Math.sin(rotY);
+            const cosX = Math.cos(rotX);
+            const sinX = Math.sin(rotX);
+            const baseScale = Math.min(width, height) / 45;
+
+            // Compute Smooth Morph Weights across the 6 Stages
+            // Before start, gently showcase the crystal heart
+            let tSec = isStarted ? elapsedSeconds : 26;
+
+            // Smooth step helper
+            const smoothStep = (edge0, edge1, x) => {
+                const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+                return t * t * (3 - 2 * t);
+            };
+
+            const wToSingle1 = smoothStep(14, 21, tSec);      // 0 -> 1 around 18s
+            const wToDouble  = smoothStep(37, 43, tSec);      // 0 -> 1 around 40s
+            const wToInf     = smoothStep(59, 65, tSec);      // 0 -> 1 around 62s
+            const wToSuper   = smoothStep(82, 88, tSec);      // 0 -> 1 around 85s
+
+            const renderQueue = [];
+            const galaxySpin = timeSec * (isOverdrive ? 1.1 : 0.5);
+
+            // 5. Compute Target 3D Position for Every Particle
+            for (let i = 0; i < particles.length; i++) {
+                const p = particles[i];
+
+                // Stage 1: Swirling Galaxy
+                const gAngle = galaxySpin * (0.55 + (i % 5) * 0.08);
+                const gx = p.gx * Math.cos(gAngle) - p.gz * Math.sin(gAngle);
+                const gz = p.gx * Math.sin(gAngle) + p.gz * Math.cos(gAngle);
+                const gy = p.gy + Math.sin(timeSec * 1.6 + p.phase) * 0.65;
+
+                // Stage 2 & 5 & 6: Single Crystal Heart
+                const shimmer = 1 + Math.sin(timeSec * 2.8 + p.phase) * 0.025;
+                const h1x = p.h1x * heartScale * shimmer;
+                const h1y = p.h1y * heartScale * shimmer;
+                const h1z = p.h1z * heartScale * shimmer;
+
+                // Stage 3: Double Intertwined Hearts orbiting each other
+                const orbitAngle = timeSec * 1.1;
+                const orbitOffset = p.isLeftHeart ? Math.sin(orbitAngle) * 2.2 : -Math.sin(orbitAngle) * 2.2;
+                const h2x = (p.h2x + orbitOffset) * (1 + pulseMag * 0.09);
+                const h2y = p.h2y * (1 + pulseMag * 0.09) + Math.cos(orbitAngle + (p.isLeftHeart ? 0 : Math.PI)) * 1.2;
+                const h2z = p.h2z * (1 + pulseMag * 0.09);
+
+                // Stage 4: Glowing 3D Infinity Loop with flowing energy wave
+                const flowWave = Math.sin(p.infT * 3 - timeSec * 4.5) * 0.8;
+                const infX = p.infX * (1 + pulseMag * 0.05);
+                const infY = p.infY + flowWave * 0.45;
+                const infZ = p.infZ + Math.cos(p.infT * 2 - timeSec * 3.5) * 1.2;
+
+                // Blend smoothly across timeline
+                let tx = gx + (h1x - gx) * wToSingle1;
+                let ty = gy + (h1y - gy) * wToSingle1;
+                let tz = gz + (h1z - gz) * wToSingle1;
+
+                if (wToDouble > 0) {
+                    tx = tx + (h2x - tx) * wToDouble;
+                    ty = ty + (h2y - ty) * wToDouble;
+                    tz = tz + (h2z - tz) * wToDouble;
+                }
+                if (wToInf > 0) {
+                    tx = tx + (infX - tx) * wToInf;
+                    ty = ty + (infY - ty) * wToInf;
+                    tz = tz + (infZ - tz) * wToInf;
+                }
+                if (wToSuper > 0) {
+                    tx = tx + (h1x * 1.08 - tx) * wToSuper;
+                    ty = ty + (h1y * 1.08 - ty) * wToSuper;
+                    tz = tz + (h1z * 1.08 - tz) * wToSuper;
+                }
+
+                // Smooth spring interpolation toward target
+                p.x += (tx - p.x) * 0.14;
+                p.y += (ty - p.y) * 0.14;
+                p.z += (tz - p.z) * 0.14;
+
+                const proj = project3D(p.x, p.y, p.z, cosY, sinY, cosX, sinX, baseScale);
+                if (proj.scale > 0) {
+                    const useSecondary = (tSec >= 85 || isOverdrive) && p.isAccent;
+                    const color = useSecondary
+                        ? theme.secondary[p.colorIndex % theme.secondary.length]
+                        : theme.primary[p.colorIndex % theme.primary.length];
+
+                    renderQueue.push({
+                        type: 'particle',
+                        px: proj.px,
+                        py: proj.py,
+                        z: proj.z,
+                        radius: p.size * proj.scale * (0.85 + lub * 0.35),
+                        color,
+                        alpha: Math.min(1, 0.35 + proj.scale * 0.68)
+                    });
+                }
+            }
+
+            // 6. Saturn Ring & Stage 6 Crown Particles
+            const ringScaleMult = tSec >= 85 ? 1.15 : 1.0;
+            for (let i = 0; i < ringParticles.length; i++) {
+                const rp = ringParticles[i];
+                if (!isPaused) {
+                    rp.angle += rp.orbitSpeed * (isOverdrive ? 2.4 : 1.0);
+                }
+
+                const r = rp.radius * ringScaleMult;
+                const rx = Math.cos(rp.angle) * r;
+                const rz = Math.sin(rp.angle) * r;
+                const tiltAngle = tSec >= 105 ? -0.25 : 0.34;
+                const ry = (tSec >= 105 ? -14 + rp.yOffset : rp.yOffset) + rz * Math.sin(tiltAngle);
+                const rzTilted = rz * Math.cos(tiltAngle);
+
+                const proj = project3D(rx, ry, rzTilted, cosY, sinY, cosX, sinX, baseScale);
+                if (proj.scale > 0) {
+                    renderQueue.push({
+                        type: 'particle',
+                        px: proj.px,
+                        py: proj.py,
+                        z: proj.z,
+                        radius: rp.size * proj.scale,
+                        color: theme.secondary[rp.colorIndex % theme.secondary.length],
+                        alpha: rp.alpha * Math.min(1, proj.scale * 0.85)
+                    });
+                }
+            }
+
+            // 7. 3D Floating Space Love Wishes
+            if (isStarted) {
+                for (let i = 0; i < floatingWords.length; i++) {
+                    const fw = floatingWords[i];
+                    if (!isPaused) {
+                        const a = fw.orbitSpeed * (isOverdrive ? 2.2 : 1.0);
+                        const nx = fw.x * Math.cos(a) - fw.z * Math.sin(a);
+                        const nz = fw.x * Math.sin(a) + fw.z * Math.cos(a);
+                        fw.x = nx;
+                        fw.z = nz;
+                    }
+                    const floatY = fw.y + Math.sin(timeSec * 1.4 + fw.phase) * 1.2;
+                    const proj = project3D(fw.x, floatY, fw.z, cosY, sinY, cosX, sinX, baseScale);
+                    if (proj.scale > 0.45 && proj.z < 12) {
+                        renderQueue.push({
+                            type: 'word',
+                            text: fw.text,
+                            px: proj.px,
+                            py: proj.py,
+                            z: proj.z,
+                            scale: proj.scale,
+                            alpha: Math.max(0.15, Math.min(0.72, (1 - (proj.z + 18) / 38) * 0.75))
+                        });
+                    }
+                }
+            }
+
+            // Depth Sort (Painter's Algorithm: Back to Front)
+            renderQueue.sort((a, b) => b.z - a.z);
+
+            // Render Sorted 3D Particles & Floating Words
+            ctx.save();
+            ctx.globalCompositeOperation = 'lighter';
+            for (let i = 0; i < renderQueue.length; i++) {
+                const item = renderQueue[i];
+                if (item.type === 'particle') {
+                    ctx.globalAlpha = item.alpha;
+                    ctx.fillStyle = item.color;
+                    ctx.beginPath();
+                    ctx.arc(item.px, item.py, Math.max(0.5, item.radius), 0, Math.PI * 2);
+                    ctx.fill();
+                } else if (item.type === 'word') {
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'source-over';
+                    ctx.globalAlpha = item.alpha;
+                    const fontSize = Math.max(11, Math.round(14 * item.scale));
+                    ctx.font = `600 ${fontSize}px 'Quicksand', sans-serif`;
+                    ctx.fillStyle = '#ffd6e7';
+                    ctx.shadowColor = `rgba(${theme.coreRgb}, 0.8)`;
+                    ctx.shadowBlur = 10;
+                    ctx.textAlign = 'center';
+                    ctx.fillText(item.text, item.px, item.py);
+                    ctx.restore();
+                }
+            }
+            ctx.restore();
+
+            // 8. Cursor / Touch Stardust Trail
+            for (let i = cursorTrail.length - 1; i >= 0; i--) {
+                const ct = cursorTrail[i];
+                ct.x += ct.vx;
+                ct.y += ct.vy;
+                ct.alpha -= 0.028;
+                ct.size *= 0.96;
+                if (ct.alpha <= 0) {
+                    cursorTrail.splice(i, 1);
+                    continue;
+                }
+                ctx.save();
+                ctx.globalCompositeOperation = 'lighter';
+                ctx.globalAlpha = ct.alpha;
+                ctx.fillStyle = ct.color;
+                ctx.beginPath();
+                ctx.arc(ct.x, ct.y, ct.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // 9. Interactive Burst Hearts
+            for (let i = burstHearts.length - 1; i >= 0; i--) {
+                const bh = burstHearts[i];
+                bh.x += bh.vx;
+                bh.y += bh.vy;
+                bh.vy -= 0.025;
+                bh.alpha -= bh.decay;
+                if (bh.alpha <= 0) {
+                    burstHearts.splice(i, 1);
+                    continue;
+                }
+                drawMiniHeart(ctx, bh.x, bh.y, bh.size, bh.color, bh.alpha, bh.rotation);
+            }
+
+            requestAnimationFrame(renderLoop);
+        }
+
+        /**
+         * ============================================================================
+         * 6. POINTER, TOUCH TRAIL & LONG-PRESS OVERDRIVE INTERACTIONS
+         * ============================================================================
+         */
+        let pointerDownPos = { x: 0, y: 0 };
+        let holdTimer = null;
+
+        function addStardustTrail(x, y) {
+            const palette = GALAXY_THEMES[currentThemeKey].primary;
+            for (let i = 0; i < 3; i++) {
+                cursorTrail.push({
+                    x: x + (Math.random() - 0.5) * 8,
+                    y: y + (Math.random() - 0.5) * 8,
+                    vx: (Math.random() - 0.5) * 1.4,
+                    vy: (Math.random() - 0.5) * 1.4 - 0.5,
+                    size: 1.8 + Math.random() * 2.5,
+                    alpha: 0.95,
+                    color: palette[Math.floor(Math.random() * palette.length)]
+                });
+            }
+        }
+
+        canvas.addEventListener('pointerdown', (e) => {
+            isDragging = true;
+            lastPointerX = e.clientX;
+            lastPointerY = e.clientY;
+            pointerDownPos = { x: e.clientX, y: e.clientY };
+            addStardustTrail(e.clientX, e.clientY);
+
+            holdTimer = setTimeout(() => {
+                isHoldingBurst = true;
+            }, 260);
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (isStarted) {
+                addStardustTrail(e.clientX, e.clientY);
+            }
+            if (!isDragging) return;
+            const dx = e.clientX - lastPointerX;
+            const dy = e.clientY - lastPointerY;
+            targetRotY += dx * 0.0075;
+            targetRotX = Math.max(-0.85, Math.min(0.85, targetRotX + dy * 0.0075));
+            lastPointerX = e.clientX;
+            lastPointerY = e.clientY;
+        });
+
+        window.addEventListener('pointerup', (e) => {
+            if (holdTimer) clearTimeout(holdTimer);
+            isHoldingBurst = false;
+            if (!isDragging) return;
+            isDragging = false;
+
+            const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+            if (dist < 10) {
+                spawnHeartFirework(e.clientX, e.clientY, 18, false);
+            }
+        });
+
+        /**
+         * ============================================================================
+         * 7. CONTROLS, MODAL & THEME CUSTOMIZATION
+         * ============================================================================
+         */
+        const startScreen = document.getElementById('startScreen');
+        const topControls = document.getElementById('topControls');
+        const bottomTimeline = document.getElementById('bottomTimeline');
+        const restoreUiBtn = document.getElementById('restoreUiBtn');
+
+        function applyTheme(themeKey) {
+            currentThemeKey = themeKey;
+            const theme = GALAXY_THEMES[themeKey];
+            document.getElementById('nebulaOverlay').style.background = theme.nebulaCss;
+
+            document.querySelectorAll('.theme-chip').forEach(btn => {
+                if (btn.dataset.theme === themeKey) {
+                    btn.classList.add('border-pink-400', 'bg-pink-500/25');
+                    btn.classList.remove('border-white/15', 'bg-white/5');
+                } else {
+                    btn.classList.remove('border-pink-400', 'bg-pink-500/25');
+                    btn.classList.add('border-white/15', 'bg-white/5');
+                }
+            });
+        }
+
+        function startExperience() {
+            audioEngine.start();
+            isStarted = true;
+            isPaused = false;
+            elapsedSeconds = 0;
+            currentMsgIndex = -1;
+            finaleShown = false;
+
+            document.getElementById('iconPause').classList.remove('hidden');
+            document.getElementById('iconPlay').classList.add('hidden');
+
+            startScreen.classList.add('opacity-0', 'pointer-events-none');
+            topControls.classList.remove('opacity-0', 'pointer-events-none');
+            bottomTimeline.classList.remove('opacity-0', 'pointer-events-none');
+            finaleOverlay.classList.add('opacity-0', 'pointer-events-none');
+
+            spawnHeartFirework(width * 0.5, height * 0.5, 28, true);
+        }
+
+        document.getElementById('startBtn').addEventListener('click', startExperience);
+
+        // Overdrive Button Toggle
+        const overdriveBtn = document.getElementById('overdriveBtn');
+        overdriveBtn.addEventListener('click', () => {
+            manualOverdrive = !manualOverdrive;
+            if (manualOverdrive) {
+                overdriveBtn.classList.add('overdrive-active');
+                spawnHeartFirework(width * 0.5, height * 0.45, 26, true);
+            } else {
+                overdriveBtn.classList.remove('overdrive-active');
+            }
+        });
+
+        // Play / Pause Toggle
+        document.getElementById('playPauseBtn').addEventListener('click', () => {
+            isPaused = !isPaused;
+            document.getElementById('iconPause').classList.toggle('hidden', isPaused);
+            document.getElementById('iconPlay').classList.toggle('hidden', !isPaused);
+        });
+
+        // Audio Mute Toggle
+        document.getElementById('audioToggleBtn').addEventListener('click', () => {
+            const muted = audioEngine.toggleMute();
+            document.getElementById('iconSoundOn').classList.toggle('hidden', muted);
+            document.getElementById('iconSoundOff').classList.toggle('hidden', !muted);
+        });
+
+        // Hide / Restore UI (For Clean Screen Recording)
+        document.getElementById('hideUiBtn').addEventListener('click', () => {
+            topControls.classList.add('opacity-0', 'pointer-events-none');
+            bottomTimeline.classList.add('opacity-0', 'pointer-events-none');
+            restoreUiBtn.classList.remove('hidden');
+        });
+
+        restoreUiBtn.addEventListener('click', () => {
+            topControls.classList.remove('opacity-0', 'pointer-events-none');
+            bottomTimeline.classList.remove('opacity-0', 'pointer-events-none');
+            restoreUiBtn.classList.add('hidden');
+        });
+
+        // Replay & Finale Fireworks
+        document.getElementById('replayBtn').addEventListener('click', () => {
+            elapsedSeconds = 0;
+            currentMsgIndex = -1;
+            finaleShown = false;
+            isPaused = false;
+            finaleOverlay.classList.add('opacity-0', 'pointer-events-none');
+            finaleCard.classList.add('translate-y-4');
+            spawnHeartFirework(width * 0.5, height * 0.5, 26, true);
+        });
+
+        document.getElementById('burstLoveBtn').addEventListener('click', () => {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const rx = width * (0.2 + Math.random() * 0.6);
+                    const ry = height * (0.2 + Math.random() * 0.5);
+                    spawnHeartFirework(rx, ry, 22, true);
+                }, i * 190);
+            }
+        });
+
+        // Scrubbing Timeline Progress Bar
+        document.getElementById('progressTrack').addEventListener('click', (e) => {
+            const rect = e.currentTarget.getBoundingClientRect();
+            const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+            elapsedSeconds = ratio * TOTAL_DURATION;
+            currentMsgIndex = -1;
+            if (elapsedSeconds < TOTAL_DURATION - 3) {
+                finaleShown = false;
+                finaleOverlay.classList.add('opacity-0', 'pointer-events-none');
+            }
+        });
+
+        // Customization Modal Logic
+        const customizeModal = document.getElementById('customizeModal');
+        const inputLoverName = document.getElementById('inputLoverName');
+        const inputSenderName = document.getElementById('inputSenderName');
+        const customMessagesList = document.getElementById('customMessagesList');
+
+        function renderCustomMessagesEditor() {
+            customMessagesList.innerHTML = '';
+            loveMessages.forEach((m, idx) => {
+                const row = document.createElement('div');
+                row.className = 'p-2.5 rounded-xl bg-white/5 border border-white/10 space-y-1.5';
+                row.innerHTML = `
+                    <div class="flex items-center justify-between text-[11px] text-amber-300 font-semibold">
+                        <span>Lời nhắn #${String(idx + 1).padStart(2, '0')}</span>
+                        <span class="text-pink-300/60">${formatTime(idx * (TOTAL_DURATION / loveMessages.length))}</span>
+                    </div>
+                    <input data-idx="${idx}" data-field="title" type="text" value="${m.title.replace(/"/g, '&quot;')}" class="msg-edit-input w-full px-2.5 py-1.5 rounded-lg bg-black/30 border border-white/10 text-xs text-pink-100 font-semibold focus:outline-none focus:border-pink-400">
+                    <textarea data-idx="${idx}" data-field="body" rows="2" class="msg-edit-input w-full px-2.5 py-1.5 rounded-lg bg-black/30 border border-white/10 text-xs text-white/90 focus:outline-none focus:border-pink-400">${m.body}</textarea>
+                `;
+                customMessagesList.appendChild(row);
+            });
+        }
+
+        function openCustomizeModal() {
+            inputLoverName.value = loverName;
+            inputSenderName.value = senderName;
+            renderCustomMessagesEditor();
+            customizeModal.classList.remove('hidden');
+            customizeModal.classList.add('flex');
+        }
+
+        function closeCustomizeModal() {
+            customizeModal.classList.add('hidden');
+            customizeModal.classList.remove('flex');
+        }
+
+        document.getElementById('customizeBtn').addEventListener('click', openCustomizeModal);
+        document.getElementById('openCustomStartBtn').addEventListener('click', openCustomizeModal);
+        document.getElementById('closeModalBtn').addEventListener('click', closeCustomizeModal);
+
+        // Theme Chip Click
+        document.querySelectorAll('.theme-chip').forEach(btn => {
+            btn.addEventListener('click', () => {
+                applyTheme(btn.dataset.theme);
+            });
+        });
+
+        // Reset Default Messages
+        document.getElementById('resetDefaultBtn').addEventListener('click', () => {
+            loverName = "Em Yêu";
+            senderName = "Anh";
+            inputLoverName.value = loverName;
+            inputSenderName.value = senderName;
+            loveMessages = createDefaultMessages(loverName, senderName);
+            applyTheme('pink_nebula');
+            renderCustomMessagesEditor();
+        });
+
+        // Save & Apply Changes
+        document.getElementById('saveCustomBtn').addEventListener('click', () => {
+            const oldLover = loverName;
+            const oldSender = senderName;
+            const newLover = inputLoverName.value.trim() || "Em Yêu";
+            const newSender = inputSenderName.value.trim() || "Anh";
+
+            // Collect edited inputs
+            const inputs = customMessagesList.querySelectorAll('.msg-edit-input');
+            inputs.forEach(inp => {
+                const idx = parseInt(inp.dataset.idx, 10);
+                const field = inp.dataset.field;
+                if (loveMessages[idx]) {
+                    loveMessages[idx][field] = inp.value.trim();
+                }
+            });
+
+            // Replace old names with new names inside messages if changed
+            if (newLover !== oldLover || newSender !== oldSender) {
+                loveMessages = loveMessages.map(m => ({
+                    subtitle: m.subtitle.replaceAll(oldLover, newLover).replaceAll(oldSender, newSender),
+                    title: m.title.replaceAll(oldLover, newLover).replaceAll(oldSender, newSender),
+                    body: m.body.replaceAll(oldLover, newLover).replaceAll(oldSender, newSender)
+                }));
+            }
+
+            loverName = newLover;
+            senderName = newSender;
+            document.getElementById('startDedication').textContent = `Dành tặng ${loverName} — Từ ${senderName}`;
+
+            closeCustomizeModal();
+            if (!isStarted) {
+                startExperience();
+            } else if (currentMsgIndex >= 0) {
+                showChapterMessage(currentMsgIndex);
+            }
+        });
+
+        // Start animation loop on window load
+        window.onload = function () {
+            applyTheme('pink_nebula');
+            requestAnimationFrame(renderLoop);
+        };
+    </script>
+</body>
+</html>
